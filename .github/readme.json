@@ -1,0 +1,17 @@
+{
+  "title": "ppanel-frontend",
+  "description": "Panghuli Studio fork · perfect-panel/frontend",
+  "navigation": {
+    "Overview": "#overview",
+    "Issues": "https://github.com/panghuli-studio/ppanel-frontend/issues",
+    "Support": "#support"
+  },
+  "private": false,
+  "badges": [
+    {
+      "label": "Upstream",
+      "image": "https://img.shields.io/badge/upstream-perfect--panel%2Ffrontend-8b5cf6?style=flat-square",
+      "url": "https://github.com/perfect-panel/frontend"
+    }
+  ]
+}
