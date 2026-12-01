@@ -1,3 +1,23 @@
+<!-- studio-header:start -->
+<div align="center">
+
+<a href="https://github.com/panghuli-studio"><img src="https://avatars.githubusercontent.com/u/314172019?v=4" alt="ppanel-frontend" width="88" height="88"></a>
+
+# ppanel-frontend
+
+**Panghuli Studio fork · perfect-panel/frontend**
+
+<a href="#overview">Overview</a> · <a href="https://github.com/panghuli-studio/ppanel-frontend/issues">Issues</a> · <a href="#support">Support</a>
+
+<a href="https://github.com/perfect-panel/frontend"><img src="https://img.shields.io/badge/upstream-perfect--panel%2Ffrontend-8b5cf6?style=flat-square" alt="Upstream"></a>
+
+</div>
+<!-- studio-header:end -->
+
+<a id="overview"></a>
+
+## Upstream project
+
 <a name="readme-top"></a>
 
 <div align="center">
@@ -133,3 +153,18 @@ This project is [GNU](../../LICENSE) licensed.
 [ppanel-admin-web-cover]: https://urlscan.io/liveshot/?width=1920&height=1080&url=https://admin.ppanel.dev
 [ppanel-admin-web-preview]: https://admin.ppanel.dev
 [ppanel-admin-web-deploy]: https://vercel.com/new/clone?demo-description=PPanel%20is%20a%20pure%2C%20professional%2C%20and%20perfect%20open-source%20proxy%20panel%20tool%2C%20designed%20to%20be%20your%20ideal%20choice%20for%20learning%20and%20practical%20use&demo-image=https%3A%2F%2Furlscan.io%2Fliveshot%2F%3Fwidth%3D1920%26height%3D1080%26url%3Dhttps%3A%2F%2Fadmin.ppanel.dev&demo-title=PPanel%20Admin%20Web&demo-url=https%3A%2F%2Fadmin.ppanel.dev%2F&from=.&project-name=ppanel-admin-web&repository-name=ppanel-web&repository-url=https%3A%2F%2Fgithub.com%2Fperfect-panel%2Fppanel-web&root-directory=apps%2Fadmin&skippable-integrations=1
+
+<a id="support"></a>
+
+## Support Panghuli Studio maintenance
+
+<!-- studio-support:start -->
+<div align="center">
+
+<a href="https://github.com/sponsors/panghuli-studio"><img src="https://img.shields.io/badge/GitHub-Sponsors-30363d?style=for-the-badge&amp;logo=githubsponsors&amp;logoColor=EA4AAA" alt="GitHub Sponsors" height="28"></a>
+<a href="https://paypal.me/phenix3443"><img src="https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&amp;logo=paypal&amp;logoColor=white" alt="PayPal" height="28"></a>
+<a href="https://panghuli-studio.github.io/.github/sponsor/?open=wechat"><img src="https://img.shields.io/badge/WeChat-07C160?style=for-the-badge&amp;logo=wechat&amp;logoColor=white" alt="WeChat Pay" height="28"></a>
+<a href="https://panghuli-studio.github.io/.github/sponsor/?open=alipay"><img src="https://img.shields.io/badge/Alipay-1677FF?style=for-the-badge&amp;logo=alipay&amp;logoColor=white" alt="Alipay" height="28"></a>
+
+</div>
+<!-- studio-support:end -->
