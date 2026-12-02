@@ -3,6 +3,10 @@ on:
   pull_request_target:
     types: [labeled, edited]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}
+
 jobs:
   merge:
     if: contains(github.event.pull_request.labels.*.name, 'dependencies')
