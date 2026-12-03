@@ -168,3 +168,7 @@ This project is [GNU](../../LICENSE) licensed.
 
 </div>
 <!-- studio-support:end -->
+
+## Commit checks
+
+The pre-commit hook runs the test suite and then the existing lint-staged configuration from `package.json`. lint-staged formats staged files while preserving partial staging and Git merge metadata, so an upstream merge retains both parents. The merge-ancestry regression test runs as part of `bun run test`.
