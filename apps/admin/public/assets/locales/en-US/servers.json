@@ -1,4 +1,11 @@
 {
+  "listener_api_changed": "The server no longer advertises listener IDs. Reopen the form with the current configuration.",
+  "duplicate_listener": "Duplicate listener",
+  "listener_rollback_unavailable": "Keep only the original listener for each protocol before returning to compatibility mode.",
+  "listener_duplicate_types": "Remove duplicate protocol entries before turning off listener IDs.",
+  "listener_mode": "Use listener IDs (requires updated node software)",
+  "add_listener": "Add listener",
+  "remove_listener": "Remove listener",
   "actions": {
     "cancel": "Cancel",
     "save": "Save"
@@ -209,5 +216,9 @@
   "quic_congestion_control": "QUIC Congestion Control",
   "ssr_protocol": "SSR Protocol",
   "protocol_param": "Protocol Param",
-  "obfs_param": "Obfuscation Param"
+  "obfs_param": "Obfuscation Param",
+  "nowhere_morph": "Morph",
+  "nowhere_description": "NW3 · TLS 1.3 · ALPN nw3. Use an NW3 client with the same Morph setting.",
+  "uneditable_protocols_preserved": "These protocols are not editable in this panel and will be preserved when saving: {{protocols}}",
+  "protocol_enabled": "Enable {{protocol}}"
 }

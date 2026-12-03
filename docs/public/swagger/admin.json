@@ -8033,6 +8033,9 @@
                 "enabled": {
                     "type": "boolean"
                 },
+                "listener_id": {
+                    "type": "string"
+                },
                 "name": {
                     "type": "string"
                 },
@@ -8225,6 +8228,9 @@
                 },
                 "country": {
                     "type": "string"
+                },
+                "listener_mode": {
+                    "type": "boolean"
                 },
                 "name": {
                     "type": "string"
@@ -8831,6 +8837,9 @@
                     "items": {
                         "$ref": "#/definitions/dto.Server"
                     }
+                },
+                "listener_id_supported": {
+                    "type": "boolean"
                 },
                 "total": {
                     "type": "integer"
@@ -9559,6 +9568,9 @@
                 "id": {
                     "type": "integer"
                 },
+                "listener_id": {
+                    "type": "string"
+                },
                 "name": {
                     "type": "string"
                 },
@@ -10132,7 +10144,7 @@
                     "type": "boolean"
                 },
                 "alpn": {
-                    "description": "TLS/HTTP/QUIC protocols: the TLS ALPN list; Nowhere takes exactly one value, now/1 by default.",
+                    "description": "TLS/HTTP/QUIC protocols: the TLS ALPN list; Nowhere requires exactly nw3.",
                     "type": "array",
                     "items": {
                         "type": "string"
@@ -10148,6 +10160,9 @@
                 },
                 "cert_mode": {
                     "description": "TLS protocols: the certificate source, file, self, http or dns; none configures no certificate.",
+                    "type": "string"
+                },
+                "certificate_slot": {
                     "type": "string"
                 },
                 "cipher": {
@@ -10234,6 +10249,9 @@
                     "description": "VLESS/VMess/Trojan transport: the Host of WebSocket, HTTPUpgrade or XHTTP.",
                     "type": "string"
                 },
+                "listener_id": {
+                    "type": "string"
+                },
                 "mode": {
                     "description": "Snell only: the Snell v6 mode; other protocols leave it unset.",
                     "type": "string"
@@ -10247,7 +10265,7 @@
                     "type": "string"
                 },
                 "obfs": {
-                    "description": "Obfuscating protocols: Hysteria2's Salamander, Snell v5's obfs or SSR's obfs method.",
+                    "description": "Obfuscating protocols: Hysteria2's Salamander, Snell v5's obfs, SSR's obfs method, or Nowhere's morph (default) / none.",
                     "type": "string"
                 },
                 "obfs_host": {
@@ -10374,7 +10392,7 @@
                     "type": "boolean"
                 },
                 "version": {
-                    "description": "Version: Snell accepts 5 or 6, TUIC 5 and Nowhere 1; 0 means the protocol's default.",
+                    "description": "Version: Snell accepts 5 or 6, TUIC 5 and Nowhere 3; 0 means the protocol's default.",
                     "type": "integer"
                 },
                 "xhttp_extra": {
@@ -10775,6 +10793,12 @@
                 "last_reported_at": {
                     "type": "integer"
                 },
+                "listener_mode": {
+                    "type": "boolean"
+                },
+                "listener_revision": {
+                    "type": "integer"
+                },
                 "name": {
                     "type": "string"
                 },
@@ -10863,6 +10887,9 @@
             "type": "object",
             "properties": {
                 "ip": {
+                    "type": "string"
+                },
+                "listener_id": {
                     "type": "string"
                 },
                 "protocol": {
@@ -11813,6 +11840,9 @@
                 "id": {
                     "type": "integer"
                 },
+                "listener_id": {
+                    "type": "string"
+                },
                 "name": {
                     "type": "string"
                 },
@@ -11957,6 +11987,12 @@
                     "type": "string"
                 },
                 "id": {
+                    "type": "integer"
+                },
+                "listener_mode": {
+                    "type": "boolean"
+                },
+                "listener_revision": {
                     "type": "integer"
                 },
                 "name": {

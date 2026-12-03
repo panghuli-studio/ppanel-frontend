@@ -17,6 +17,48 @@
         "version": "1.0"
     },
     "paths": {
+        "/v1/server/alivelist": {
+            "get": {
+                "security": [
+                    {
+                        "NodeSecret": []
+                    }
+                ],
+                "produces": [
+                    "application/json",
+                    "application/protobuf"
+                ],
+                "tags": [
+                    "node"
+                ],
+                "summary": "Get online device counts",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "name": "protocol",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "name": "secret_key",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "name": "server_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.GetServerAliveListResponse"
+                        }
+                    }
+                }
+            }
+        },
         "/v1/server/config": {
             "get": {
                 "security": [
@@ -57,6 +99,46 @@
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/dto.GetServerConfigResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/server/device": {
+            "post": {
+                "security": [
+                    {
+                        "NodeSecret": []
+                    }
+                ],
+                "consumes": [
+                    "application/json",
+                    "application/protobuf"
+                ],
+                "produces": [
+                    "application/json",
+                    "application/protobuf"
+                ],
+                "tags": [
+                    "node"
+                ],
+                "summary": "Claim an online device slot",
+                "parameters": [
+                    {
+                        "description": "Device claim",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.ClaimServerDeviceRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ClaimServerDeviceResponse"
                         }
                     }
                 }
@@ -123,6 +205,12 @@
                 "summary": "Push user Traffic",
                 "parameters": [
                     {
+                        "type": "string",
+                        "description": "Stable ID of this immutable traffic batch, reused on retry",
+                        "name": "Idempotency-Key",
+                        "in": "header"
+                    },
+                    {
                         "description": "Request parameters",
                         "name": "request",
                         "in": "body",
@@ -135,6 +223,12 @@
                 "responses": {
                     "200": {
                         "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/result.ResponseSuccessBean"
+                        }
+                    },
+                    "409": {
+                        "description": "Batch ID reused with different traffic",
                         "schema": {
                             "$ref": "#/definitions/result.ResponseSuccessBean"
                         }
@@ -282,9 +376,506 @@
                     }
                 }
             }
+        },
+        "/v2/server/{server_id}/listeners/{listener_id}/alivelist": {
+            "get": {
+                "security": [
+                    {
+                        "NodeSecret": []
+                    }
+                ],
+                "produces": [
+                    "application/json",
+                    "application/protobuf"
+                ],
+                "tags": [
+                    "node"
+                ],
+                "summary": "Get online device counts",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "name": "protocol",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "name": "secret_key",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "name": "server_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Server ID",
+                        "name": "server_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Listener ID",
+                        "name": "listener_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Applied listener configuration revision",
+                        "name": "X-PPanel-Listener-Revision",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.GetServerAliveListResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v2/server/{server_id}/listeners/{listener_id}/config": {
+            "get": {
+                "security": [
+                    {
+                        "NodeSecret": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json",
+                    "application/protobuf"
+                ],
+                "tags": [
+                    "node"
+                ],
+                "summary": "Get server config",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "name": "protocol",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "name": "secret_key",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "name": "server_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Server ID",
+                        "name": "server_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Listener ID",
+                        "name": "listener_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Applied listener configuration revision",
+                        "name": "X-PPanel-Listener-Revision",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/result.ResponseSuccessBean"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/dto.QueryServerConfigResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/v2/server/{server_id}/listeners/{listener_id}/device": {
+            "post": {
+                "security": [
+                    {
+                        "NodeSecret": []
+                    }
+                ],
+                "consumes": [
+                    "application/json",
+                    "application/protobuf"
+                ],
+                "produces": [
+                    "application/json",
+                    "application/protobuf"
+                ],
+                "tags": [
+                    "node"
+                ],
+                "summary": "Claim an online device slot",
+                "parameters": [
+                    {
+                        "description": "Device claim",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.ClaimServerDeviceRequest"
+                        }
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Server ID",
+                        "name": "server_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Listener ID",
+                        "name": "listener_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Applied listener configuration revision",
+                        "name": "X-PPanel-Listener-Revision",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ClaimServerDeviceResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v2/server/{server_id}/listeners/{listener_id}/online": {
+            "post": {
+                "security": [
+                    {
+                        "NodeSecret": []
+                    }
+                ],
+                "consumes": [
+                    "application/json",
+                    "application/protobuf"
+                ],
+                "produces": [
+                    "application/json",
+                    "application/protobuf"
+                ],
+                "tags": [
+                    "node"
+                ],
+                "summary": "Push online users",
+                "parameters": [
+                    {
+                        "description": "Request parameters",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.OnlineUsersRequest"
+                        }
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Server ID",
+                        "name": "server_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Listener ID",
+                        "name": "listener_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Applied listener configuration revision",
+                        "name": "X-PPanel-Listener-Revision",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/result.ResponseSuccessBean"
+                        }
+                    }
+                }
+            }
+        },
+        "/v2/server/{server_id}/listeners/{listener_id}/traffic": {
+            "post": {
+                "security": [
+                    {
+                        "NodeSecret": []
+                    }
+                ],
+                "consumes": [
+                    "application/json",
+                    "application/protobuf"
+                ],
+                "produces": [
+                    "application/json",
+                    "application/protobuf"
+                ],
+                "tags": [
+                    "node"
+                ],
+                "summary": "Push user Traffic",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Stable ID of this immutable traffic batch, reused on retry",
+                        "name": "Idempotency-Key",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "Request parameters",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.ServerPushUserTrafficRequest"
+                        }
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Server ID",
+                        "name": "server_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Listener ID",
+                        "name": "listener_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Applied listener configuration revision",
+                        "name": "X-PPanel-Listener-Revision",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/result.ResponseSuccessBean"
+                        }
+                    },
+                    "409": {
+                        "description": "Batch ID reused with different traffic",
+                        "schema": {
+                            "$ref": "#/definitions/result.ResponseSuccessBean"
+                        }
+                    }
+                }
+            }
+        },
+        "/v2/server/{server_id}/listeners/{listener_id}/users": {
+            "get": {
+                "security": [
+                    {
+                        "NodeSecret": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json",
+                    "application/protobuf"
+                ],
+                "tags": [
+                    "node"
+                ],
+                "summary": "Get user list",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "name": "protocol",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "name": "secret_key",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "name": "server_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Server ID",
+                        "name": "server_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Listener ID",
+                        "name": "listener_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Applied listener configuration revision",
+                        "name": "X-PPanel-Listener-Revision",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.GetServerUserListResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v2/server/{server_id}/status": {
+            "post": {
+                "security": [
+                    {
+                        "NodeSecret": []
+                    }
+                ],
+                "consumes": [
+                    "application/json",
+                    "application/protobuf"
+                ],
+                "produces": [
+                    "application/json",
+                    "application/protobuf"
+                ],
+                "tags": [
+                    "node"
+                ],
+                "summary": "Push server status",
+                "parameters": [
+                    {
+                        "description": "Request parameters",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.ServerPushStatusRequest"
+                        }
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Server ID",
+                        "name": "server_id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/result.ResponseSuccessBean"
+                        }
+                    }
+                }
+            }
         }
     },
     "definitions": {
+        "dto.ClaimServerDeviceRequest": {
+            "type": "object",
+            "required": [
+                "ip",
+                "uid"
+            ],
+            "properties": {
+                "ip": {
+                    "type": "string"
+                },
+                "protocol": {
+                    "type": "string"
+                },
+                "secret_key": {
+                    "type": "string"
+                },
+                "server_id": {
+                    "type": "integer"
+                },
+                "uid": {
+                    "type": "integer"
+                }
+            }
+        },
+        "dto.ClaimServerDeviceResponse": {
+            "type": "object",
+            "properties": {
+                "allowed": {
+                    "type": "boolean"
+                },
+                "ttl_seconds": {
+                    "type": "integer"
+                }
+            }
+        },
+        "dto.GetServerAliveListResponse": {
+            "type": "object",
+            "properties": {
+                "alive": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                }
+            }
+        },
         "dto.GetServerConfigResponse": {
             "type": "object",
             "properties": {
@@ -503,7 +1094,7 @@
                     "type": "boolean"
                 },
                 "alpn": {
-                    "description": "TLS/HTTP/QUIC protocols: the TLS ALPN list; Nowhere takes exactly one value, now/1 by default.",
+                    "description": "TLS/HTTP/QUIC protocols: the TLS ALPN list; Nowhere requires exactly nw3.",
                     "type": "array",
                     "items": {
                         "type": "string"
@@ -519,6 +1110,9 @@
                 },
                 "cert_mode": {
                     "description": "TLS protocols: the certificate source, file, self, http or dns; none configures no certificate.",
+                    "type": "string"
+                },
+                "certificate_slot": {
                     "type": "string"
                 },
                 "cipher": {
@@ -605,6 +1199,9 @@
                     "description": "VLESS/VMess/Trojan transport: the Host of WebSocket, HTTPUpgrade or XHTTP.",
                     "type": "string"
                 },
+                "listener_id": {
+                    "type": "string"
+                },
                 "mode": {
                     "description": "Snell only: the Snell v6 mode; other protocols leave it unset.",
                     "type": "string"
@@ -618,7 +1215,7 @@
                     "type": "string"
                 },
                 "obfs": {
-                    "description": "Obfuscating protocols: Hysteria2's Salamander, Snell v5's obfs or SSR's obfs method.",
+                    "description": "Obfuscating protocols: Hysteria2's Salamander, Snell v5's obfs, SSR's obfs method, or Nowhere's morph (default) / none.",
                     "type": "string"
                 },
                 "obfs_host": {
@@ -745,7 +1342,7 @@
                     "type": "boolean"
                 },
                 "version": {
-                    "description": "Version: Snell accepts 5 or 6, TUIC 5 and Nowhere 1; 0 means the protocol's default.",
+                    "description": "Version: Snell accepts 5 or 6, TUIC 5 and Nowhere 3; 0 means the protocol's default.",
                     "type": "integer"
                 },
                 "xhttp_extra": {
@@ -775,6 +1372,9 @@
                 },
                 "ip_strategy": {
                     "type": "string"
+                },
+                "listener_revision": {
+                    "type": "integer"
                 },
                 "outbound": {
                     "type": "array",
@@ -821,6 +1421,15 @@
                 },
                 "disk": {
                     "type": "number"
+                },
+                "listener_certificates": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                },
+                "listener_revision": {
+                    "type": "integer"
                 },
                 "mem": {
                     "type": "number"
